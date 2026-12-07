@@ -93,7 +93,7 @@ scripts/onboard-brownfield.ps1          # projeto existente: snapshot antes da c
 
 ## Versão do padrão
 
-Handbook **1.3**; histórico em [`docs/padroes/CHANGELOG.md`](docs/padroes/CHANGELOG.md). Cada projeto declara no README qual versão segue. Mudança no padrão é PR aqui primeiro, depois no código dos projetos.
+Handbook **1.4**; histórico em [`docs/padroes/CHANGELOG.md`](docs/padroes/CHANGELOG.md). Cada projeto declara no README qual versão segue. Mudança no padrão é PR aqui primeiro, depois no código dos projetos.
 
 ## Créditos
 

@@ -30,6 +30,7 @@ Spec: `specs/NNN-nome/` · Branch: `NNN-nome` · Tasks: T0xx, T0xx
 - [ ] Query key exportada e invalidada na mutation.
 - [ ] Cores por token; nenhum hex em `.tsx`.
 - [ ] Spec Playwright da tela; linha em `_visual.spec.ts` e captura anexada ao PR.
+- [ ] Teste de componente (Vitest + happy-dom) do `.tsx` novo ou alterado, com o arquivo em `coverage.include` e 80% de linha.
 - [ ] ESLint sem warnings.
 
 ## Dívida

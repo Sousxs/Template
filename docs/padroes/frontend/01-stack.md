@@ -12,7 +12,7 @@
 | i18n | i18next + react-i18next | Só `pt`; todo texto de tela vem do JSON |
 | Utilitários | date-fns, lodash, qs, classnames, uuid | |
 | Qualidade | ESLint, Prettier, Husky + lint-staged | `no-console: error`; Prettier com 4 espaços, aspas simples, largura 120 |
-| Testes | Playwright + @axe-core/playwright; Vitest para `core/` | Ver [08-testes-e-capturas.md](08-testes-e-capturas.md) |
+| Testes | Playwright + @axe-core/playwright; Vitest para `core/` e, com happy-dom, para telas e componentes | Ver [08-testes-e-capturas.md](08-testes-e-capturas.md) |
 
 ## O que não entra sem requisito
 

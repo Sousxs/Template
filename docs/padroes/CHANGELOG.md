@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4 — 2026-12-07
+
+- `frontend/08-testes-e-capturas.md`: tela e componente passam a ter teste de componente no Vitest com `happy-dom` (ligado por arquivo, render pelo próprio `react-dom`, sem Testing Library nem jsdom) e entram na cobertura com limiar de 80%; o Playwright não gera cobertura de linha. Sai a regra "sem teste de componente isolado".
+- `frontend/01-stack.md`, `checklist-pr.md` e o modelo de PR acompanham.
+
 ## 1.3 — 2026-11-22
 
 - Handbook sem nome de empresa: namespaces `<Empresa>.<Sistema>.*`, skill de scaffold renomeada para `/handbook-feature`, tema renomeado para `brand-theme.css` com tokens `--brand-*` (cor primária em `--brand-primary`), URL da logo vira placeholder.

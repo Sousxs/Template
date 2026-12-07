@@ -27,9 +27,33 @@ test('cria produto', async ({ page }) => {
 |---|---|
 | E2E por feature | Listagem carrega com dados mockados; criar envia o corpo certo; erro 400 aparece no campo; sem permissão o botão não existe |
 | Unit (Vitest) | Funções de `core/utils` e `core/query`; decorators de validação |
+| Componente (Vitest + happy-dom) | Todo `.tsx` novo ou alterado em `src/app/`: renderiza, mostra o que recebe e chama os callbacks certos |
 | Acessibilidade | `expectNoSeriousA11y` em cada página |
 
-Sem teste de componente isolado com Testing Library, salvo componente de `shared/` com lógica própria.
+## Teste de componente
+
+O Playwright não gera cobertura de linha, então tela e componente também têm teste no Vitest. O ambiente é o `happy-dom`, ligado por arquivo; o resto da suíte continua em `node`. Renderiza com o próprio `react-dom`, sem Testing Library e sem jsdom.
+
+```ts
+/** @vitest-environment happy-dom */
+import { act, createElement } from 'react';
+import { createRoot } from 'react-dom/client';
+
+vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (chave: string) => chave }) }));
+
+it('filtra pelo nome digitado', () => {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+    const host = document.body.appendChild(document.createElement('div'));
+    const aoFiltrar = vi.fn();
+    act(() => createRoot(host).render(createElement(ProdutoFilter, { aoFiltrar })));
+    // preencher, clicar e conferir aoFiltrar com o corpo esperado
+});
+```
+
+- Componente sem estado nem evento pode usar `renderToStaticMarkup` de `react-dom/server` e conferir o HTML.
+- Hooks de dados (`useQuery`, services) entram como mock; o teste é da tela, não da API.
+- Cada `.tsx` testado entra em `coverage.include` do `vitest.config.ts`, com limiar de 80% em linhas, funções, branches e statements. Arquivo fora da lista não conta, e a lista só cresce.
+- `happy-dom` é a única dependência de teste a mais (`devDependencies`).
 
 ## Capturas visuais
 

@@ -9,7 +9,7 @@
 2. **Implement** — only after GATE B passes (Definition of Ready in `AGENTS.md`). Run `/speckit-implement` under the `AGENTS.md` contract: `quality-protocols` per task (TDD, root cause, evidence), one commit per task (`feat: T013 ...`). **Minimal-code ladder (binding):** `docs/padroes/principios.md` §1 — needs to exist? → already in repo or `Base.*`? → stdlib? → installed dep? → one-liner? → only then minimal code. New entity or screen: `/handbook-feature` scaffolds from the handbook templates. Parallelize `[P]` groups via subagents in isolated worktrees; dependent groups run sequentially.
 3. **Maintenance** — only via explicit `/audit <focus>` (bugs, dead-code, performance, refactor, security, tests, consistency, ux, deps, docs) or `/audit` alone (orchestrated). Protocol: log finding in `audits/` first → failing test → minimal change → commit with ID (`fix(auth): expired token [BUG-007]`). Loops never redesign architecture.
 
-Ambiguous request? New capability → Spec mode. Bug/debt in existing code → offer `/audit`. Unsure → ask.
+Ambiguous request? Fuzzy idea or a decision to stress-test → offer `/grill` (its brief feeds `/speckit-specify`). One design question code answers faster than debate → `/spike`. New capability → Spec mode. Bug/debt in existing code → offer `/audit`. Unsure → ask.
 
 ## Pipeline
 
@@ -22,6 +22,7 @@ constitution → specify → clarify* → checklist → plan → GATE A → task
 - **GATE B** — computed handoff: `/speckit-handoff` validates exit criteria mechanically (runs `check-traceability.ps1`) before marking the spec approved.
 - **GATE C** — post-implement review: `/speckit-review`. Blast-radius panel (`code-review-graph detect-changes --brief`) + subagent `code-reviewer` (code + security, checks the handbook PR checklist) + `/ponytail-review` (over-engineering). Critical/high findings become Q-IDs in handoff before any "done".
 - **Drift audit**: `/speckit-converge` — reads real code, appends convergence tasks to tasks.md; loop implement→converge until converged. Command missing → run `scripts/setup.ps1` once.
+- **Finish**: after GATE C, `/finish-branch` verifies the exact tree, then merge / PR / keep — the user decides.
 - **Brownfield**: run `scripts/onboard-brownfield.ps1` before the first constitution. Runbook: `docs/brownfield.md`.
 
 ## Handbook (`docs/padroes/`)
@@ -30,7 +31,8 @@ Every project has the same shape: .NET 8 API in N layers with `Base.*` + React 1
 
 ## Multi-agent rules
 
-- Research/discovery (clarify, research.md, code sweeps): parallel subagents; each returns a structured summary, never file dumps.
+- Research/discovery (clarify, research.md, code sweeps): parallel subagents; each returns a structured summary, never file dumps. A plan decision waiting on an external fact → skill `research` (primary sources, appends to research.md).
+- Before any dispatch: skill `parallel-agents` (parallel vs sequential, prompt = pointers, explicit model per role, report contract, integration check).
 - Implementation: `[P]` groups in parallel via worktrees; audit fixes serialized per module (`/audit`).
 - Reviewers in `.claude/agents/` are read-only (Read/Grep/Glob; `code-reviewer` also gets Bash for read-only git/test commands) — a reviewer never edits code; findings map to FR/US/T/AC IDs.
 - Golden rule: two agents never write the same file in the same phase.
@@ -68,7 +70,8 @@ PROJECT-COMMANDS.md        # canonical build/test/lint · CONVENTIONS.md (from /
 specs/NNN-name/            # spec | plan | research | data-model | contracts/ | checklists/ | tasks
 audits/                    # /audit logs (audits/README.md)
 .claude/agents/            # plan-reviewer · code-reviewer (read-only)
-.claude/skills/            # speckit-* (11) · audit · quality-protocols · handbook-feature
+.claude/skills/            # speckit-* (11) · audit · quality-protocols · handbook-feature · parallel-agents · research
+                           # user-run: grill · spike · architecture-review · finish-branch · session-handoff · retro
 docs/padroes/              # handbook (pt-BR): principios · backend/ · frontend/ · contratos/ · checklists · templates de código
 docs/                      # setup · brownfield · skill-catalog (pt-BR, human-facing, never auto-loaded)
 scripts/                   # setup.ps1 · new-feature.ps1 · onboard-brownfield.ps1
@@ -83,6 +86,7 @@ Template: `.specify/templates/handoff-template.md`. Versioned, never overwritten
 - First version of any artifact is a draft — iterate before closing.
 - `quality-protocols` is binding during implementation and audit fixes (see `AGENTS.md`).
 - Optional packs (UI, diagrams, cross-model review): `docs/skill-catalog.md` — never preinstalled.
+- User-run tools: `/session-handoff` (resume in a fresh session; never touches handoff.md) · `/architecture-review` (deepening candidates → refactor feature) · `/retro` (improve this environment). Editing CLAUDE.md, AGENTS.md, skills or agents follows the rulebook in `.claude/skills/retro/SKILL.md`.
 
 <!-- code-review-graph MCP tools -->
 ## MCP Tools: code-review-graph

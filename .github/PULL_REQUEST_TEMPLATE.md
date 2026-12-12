@@ -4,6 +4,18 @@ Resumo em duas frases: o que e por quê.
 
 Spec: `specs/NNN-nome/` · Branch: `NNN-nome` · Tasks: T0xx, T0xx
 
+<!-- A menor visão que mostra a ideia: pseudocódigo, árvore de chamadas, árvore de componentes/arquivos, Mermaid ou um diff do formato. Apague se o resumo basta. -->
+
+## Evidência
+
+- **Antes:** <teste falhando · saída · captura>
+- **Depois:** <teste passando · saída · captura>
+
+## Risco de merge
+
+**Porta:** <mão dupla (reverte fácil) | mão única (migration destrutiva, remoção, contrato público alterado)>
+**Raio de impacto:** <resumo do `code-review-graph detect-changes --brief`: chamadores, dependentes, testes afetados>
+
 ## Gates
 
 - [ ] GATE A (revisão adversarial do plano) registrado no handoff.md
@@ -32,6 +44,10 @@ Spec: `specs/NNN-nome/` · Branch: `NNN-nome` · Tasks: T0xx, T0xx
 - [ ] Spec Playwright da tela; linha em `_visual.spec.ts` e captura anexada ao PR.
 - [ ] Teste de componente (Vitest + happy-dom) do `.tsx` novo ou alterado, com o arquivo em `coverage.include` e 80% de linha.
 - [ ] ESLint sem warnings.
+
+## Pendências
+
+<!-- Q-IDs abertos no handoff.md e achados medium/low registrados em audits/. Apague se não houver. -->
 
 ## Dívida
 

@@ -39,7 +39,7 @@ Qualquer agente implementa sob o mesmo contrato ([`AGENTS.md`](AGENTS.md)); o Cl
 
 | | |
 |---|---|
-| **14 skills** do Claude Code | pipeline `speckit-*` (11), `audit` (10 focos de manutenção: bugs, dívida, segurança, docs…), `quality-protocols` (TDD, causa raiz, evidência), `handbook-feature` (scaffold) |
+| **22 skills** do Claude Code | pipeline `speckit-*` (11), `audit` (10 focos de manutenção: bugs, dívida, segurança, docs…), `quality-protocols` (TDD, causa raiz, evidência), `handbook-feature` (scaffold), `parallel-agents` (despacho de subagentes), `research` (fontes primárias) e comandos sob demanda: `/grill`, `/spike`, `/architecture-review`, `/finish-branch`, `/session-handoff`, `/retro` |
 | **2 subagentes revisores** | `plan-reviewer` (GATE A) e `code-reviewer` (GATE C), ambos somente leitura |
 | **Handbook** | 5 princípios, backend (7 guias + templates `.cs`), frontend (9 guias + templates `.tsx`/CSS), contrato API ↔ app, checklists de projeto novo e de PR |
 | **CI** | `@claude` em issues/PRs, gate de rastreabilidade, painel de risco por blast radius (code-review-graph) |
@@ -66,6 +66,11 @@ scripts/onboard-brownfield.ps1          # projeto existente: snapshot antes da c
 | Revisar um pull request | `.github/PULL_REQUEST_TEMPLATE.md` (checklist de `docs/padroes/checklist-pr.md` + gates da esteira) |
 | Adotar em projeto existente | prompt em `docs/prompts/projeto-existente.md`; roteiro em `docs/brownfield.md` |
 | Manutenção (bugs, dívida, segurança…) | `/audit <foco>` ou `/audit` (orquestrado) |
+| Amadurecer uma ideia antes da spec | `/grill <ideia>` (gera o briefing para `/speckit-specify`); dúvida que um protótipo responde: `/spike <pergunta>` |
+| Fechar a feature depois do GATE C | `/finish-branch` (merge local, PR ou manter; você decide) |
+| Continuar em outra sessão | `/session-handoff` |
+| Achar módulos rasos e acoplamento | `/architecture-review` |
+| Melhorar o ambiente dos agentes depois de uma sessão | `/retro` |
 
 ## Mapa do repositório
 

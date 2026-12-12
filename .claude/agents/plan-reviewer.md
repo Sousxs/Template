@@ -16,6 +16,7 @@ Context: `specs/NNN-*/spec.md`, `plan.md`, `tasks.md` (if present), `contracts/`
 3. **Contracts**: every endpoint cited has a contract, complete (error responses, pagination, auth), types matching data-model.md?
 4. **Constitution and handbook conflicts**: non-negotiables, brownfield "must not break" modules, `docs/padroes/` layers, naming and folder rules.
 5. **Tradeoffs not taken**: a materially simpler design meeting all ACs; over-engineering; premature generality; a dependency a few lines would replace.
+   **Module depth**: a new module whose interface is nearly as large as its implementation (shallow — apply the deletion test: would deleting it concentrate complexity or just move it?); a seam introduced with a single adapter (hypothetical seam — nothing varies across it yet); behavior only testable by reaching past the module's interface.
 6. **Missing NFRs**: performance, migration/rollback, observability, security the ACs imply but the plan ignores.
 
 ## Front 2: testability (QA-n)
@@ -25,7 +26,7 @@ Context: `specs/NNN-*/spec.md`, `plan.md`, `tasks.md` (if present), `contracts/`
 3. **AC-to-test-task mapping**: when tasks.md exists, every AC has at least one test task referencing it. Build the table; flag orphans on both sides.
 4. **Error paths**: per user story, failure scenarios are specified (invalid input, unauthorized, not-found, conflict, timeout). Happy-path-only stories are a finding.
 5. **Contract testability**: error responses and status codes precise enough to assert on; enums/types consistent with data-model.md.
-6. **Task quality**: small, independently verifiable, explicit deps, no `[P]` on tasks sharing files or state.
+6. **Task quality**: small, independently verifiable, explicit deps, no `[P]` on tasks sharing files or state. Each user story's phase ends in a path that works end to end and can be tested alone; flag plans that build one layer for every story (all entities, then all services) before any story works. A wide mechanical change (rename a column, retype a shared symbol) planned as one step instead of expand → migrate callers in batches → contract, so the build stays green between batches.
 
 ## Output (raw data, no pleasantries)
 

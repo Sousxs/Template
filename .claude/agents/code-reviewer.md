@@ -15,6 +15,19 @@ You are a senior code reviewer and security auditor for the post-implementation 
 4. **Correctness**: error handling (swallowed exceptions, generic catch, missing rollback), null/empty/boundary cases, concurrency on shared state, resource cleanup.
 5. **Regressions**: grep other call sites of changed functions/types; flag callers the diff forgot.
 6. **Constitution and handbook**: conventions respected; `checklist-pr.md` items (Execute* helpers, `[Permission]` constants, Validator not DataAnnotations, texts in translation.json, colors by token, `HasPermission`, query key invalidation, ESLint zero warnings, `// ponytail:` marks on deliberate shortcuts).
+7. **Design smells** (Fowler, _Refactoring_ ch. 3) — always judgement calls, severity medium/low, labelled "possible <smell>". The handbook overrides: where `docs/padroes/` prescribes a shape, that shape is not a smell. Skip anything a linter already enforces.
+   - **Mysterious Name** → rename; no honest name means murky design.
+   - **Duplicated Code** (same logic shape in two hunks/files) → extract and call from both.
+   - **Feature Envy** (method uses another object's data more than its own) → move it there.
+   - **Data Clumps** (same fields/params travel together) → one type.
+   - **Primitive Obsession** (string/int standing in for a domain concept) → small domain type.
+   - **Repeated Switches** (same `switch`/`if` cascade on the same type) → polymorphism or one shared map.
+   - **Shotgun Surgery** (one logical change scattered across many files) → gather what changes together.
+   - **Divergent Change** (one file edited for unrelated reasons) → split by reason to change.
+   - **Speculative Generality** (abstraction/params/hooks the spec doesn't need) → delete; minimal-code ladder.
+   - **Message Chains** (`a.b().c().d()`) → one method on the first object.
+   - **Middle Man** (class that mostly delegates) → call the real target.
+   - **Refused Bequest** (subclass ignores most of what it inherits) → composition.
 
 ## Front 2: security (SEC-n)
 

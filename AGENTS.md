@@ -33,7 +33,7 @@ ALL must hold; otherwise STOP and log the gap in the handoff.md Q-table:
 
 ## Execution rules
 
-- Follow tasks.md order and dependencies. Parallelize only `[P]` tasks that share no files/state (isolated worktrees when available).
+- Follow tasks.md order and dependencies. Parallelize only `[P]` tasks that share no files/state (isolated worktrees when available; dispatch and integration rules in `.claude/skills/parallel-agents/SKILL.md`).
 - `contracts/` are the source of truth for APIs. Missing/inconsistent contract → STOP and report; never improvise an API.
 - spec×plan conflict → STOP and report. Ambiguity → re-read spec/plan before assuming.
 - **Handbook is binding** (`docs/padroes/principios.md`, 5 rules): minimal-code ladder before any code; never simplify validation at the boundary, error handling, security, accessibility or what the spec asks; deliberate shortcuts marked `// ponytail: <limit>, <upgrade path>`; same folders/layers/names in every project (deviation = handbook PR first); business names in Portuguese, infra suffixes in English.
@@ -42,6 +42,7 @@ ALL must hold; otherwise STOP and log the gap in the handoff.md Q-table:
 - **One commit per task**: `feat: T013 create obligations endpoint`. Maintenance: `fix(auth): expired token [BUG-007]`.
 - tasks.md: the only allowed edit is completion status `[ ]` → `[X]`. Never edit descriptions, order, deps or scope (converge appends tasks from the spec side).
 - On failure: stop the failing dependency line; independent `[P]` work may finish.
+- **Answering findings** (Q-table, reviewer, CI): check each against the code before changing anything. Any item unclear → ask about it before fixing any item of the batch. A finding that is wrong for this codebase gets a technical reply with evidence (code, test, contract) in its Q-table row. Fix order: blocking/security → simple → complex; one commit per finding, each re-tested.
 
 ## Failure / gap reporting
 
@@ -59,6 +60,10 @@ Then run the drift audit: `/speckit-converge`, looping implement→converge unti
 ## Maintenance
 
 All audit loops live in one skill, `.claude/skills/audit/SKILL.md` (plain markdown any agent can follow; focus: bugs, dead-code, performance, refactor, security, tests, consistency, ux, deps, docs); logs in `audits/`. Same protocol always: log the finding first → failing test → minimal fix → one commit per finding with its ID. No focus given = orchestrated run (discovery parallel, fixes serialized per module).
+
+## Git safety — hard rule
+
+Work on the feature branch (`NNN-name`); `main` only on the human's explicit request. These need the human's explicit request: force-push, `reset --hard`, `clean -f`, `branch -D`, `checkout .` / `restore .`, `worktree remove --force`. A file `git status` lists that was never committed exists nowhere else: show it and ask before any cleanup that could remove it. Rejected push = the remote moved: fetch and investigate. Integration (merge, PR or keep) is the human's choice: `.claude/skills/finish-branch/SKILL.md`.
 
 ## Secrets — hard rule
 

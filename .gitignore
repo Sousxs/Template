@@ -25,3 +25,6 @@ Desktop.ini
 # Local agent state
 .claude/settings.local.json
 *.bak
+
+# Agent worktrees (parallel-agents / finish-branch)
+.worktrees/
